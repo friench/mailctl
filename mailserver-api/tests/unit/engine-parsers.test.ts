@@ -66,6 +66,26 @@ describe('parseDoveadmStats', () => {
     expect(stats.rows[0]).toEqual(['imap_command', '1234', '5678']);
   });
 
+  it('parses a header-only dump (Dovecot 2.4, no metrics configured)', () => {
+    // Captured from docker-mailserver 17.0.0, where the stats service is enabled
+    // but no `metric` blocks exist: only the header row comes back.
+    const dump = 'metric_name\tfield\tcount\tsum\tmin\tmax\tavg\tmedian\tstddev\t%95\n';
+    const stats = parseDoveadmStats(dump);
+    expect(stats.columns).toEqual([
+      'metric_name',
+      'field',
+      'count',
+      'sum',
+      'min',
+      'max',
+      'avg',
+      'median',
+      'stddev',
+      '%95',
+    ]);
+    expect(stats.rows).toEqual([]);
+  });
+
   it('returns empty for no output', () => {
     expect(parseDoveadmStats('')).toEqual({ columns: [], rows: [] });
   });

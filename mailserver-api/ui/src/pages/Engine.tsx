@@ -160,7 +160,7 @@ export function EnginePage() {
             )}
           </section>
 
-          {data.dovecot.stats.columns.length > 0 && (
+          {data.dovecot.stats.rows.length > 0 && (
             <section className="rounded border border-slate-200 bg-white p-4">
               <h2 className="mb-3 font-semibold text-slate-900">{t('engine.dovecotStats')}</h2>
               <div className="overflow-x-auto">
